@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self';" />
+  <title>WealthAI – IDBI Digital Wealth Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <span class="logo-icon">◈</span>
+        </div>
+        <div>
+          <span class="logo-text">WealthAI</span>
+          <span class="logo-sub">by IDBI Bank</span>
+        </div>
+      </div>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-btn active" onclick="showTab('dashboard')" id="nav-dashboard" aria-current="page">Dashboard</button>
+        <button class="nav-btn" onclick="showTab('advisor')" id="nav-advisor">AI Advisor</button>
+        <button class="nav-btn" onclick="showTab('portfolio')" id="nav-portfolio">Portfolio</button>
+        <button class="nav-btn" onclick="showTab('insights')" id="nav-insights">Insights</button>
+      </nav>
+      <div class="user-chip" aria-label="Logged in as Rahul Sharma">
+        <div class="avatar-dot" aria-hidden="true">RS</div>
+        <span>Rahul Sharma</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+
+    <!-- ===== DASHBOARD TAB ===== -->
+    <section id="tab-dashboard" class="tab-section" aria-labelledby="dashboard-heading">
+      <div class="container">
+
+        <!-- Welcome strip -->
+        <div class="welcome-strip">
+          <div>
+            <h1 id="dashboard-heading">Good morning, Rahul 👋</h1>
+            <p class="welcome-sub">Your wealth is growing. Here's your snapshot for today.</p>
+          </div>
+          <div class="wealth-badge" role="status" aria-label="Total portfolio value">
+            <span class="wealth-label">Total Portfolio</span>
+            <span class="wealth-value">₹24,68,450</span>
+            <span class="wealth-change positive" aria-label="Up 12.4 percent this year">▲ 12.4% this year</span>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" role="region" aria-label="Portfolio summary">
+          <div class="kpi-card">
+            <span class="kpi-icon" aria-hidden="true">📈</span>
+            <div>
+              <span class="kpi-value">₹18,42,000</span>
+              <span class="kpi-label">Invested</span>
+            </div>
+            <span class="kpi-badge positive">+₹6.26L gain</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon" aria-hidden="true">🏦</span>
+            <div>
+              <span class="kpi-value">₹3,20,000</span>
+              <span class="kpi-label">Monthly Income</span>
+            </div>
+            <span class="kpi-badge neutral">Salary + Returns</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon" aria-hidden="true">💳</span>
+            <div>
+              <span class="kpi-value">₹1,12,400</span>
+              <span class="kpi-label">Avg. Monthly Spend</span>
+            </div>
+            <span class="kpi-badge warn">65% of income</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon" aria-hidden="true">🎯</span>
+            <div>
+              <span class="kpi-value">72 / 100</span>
+              <span class="kpi-label">Wealth Score</span>
+            </div>
+            <span class="kpi-badge positive">Good</span>
+          </div>
+        </div>
+
+        <!-- AI Alert Banner -->
+        <div class="ai-alert" role="alert" aria-live="polite">
+          <div class="ai-alert-icon" aria-hidden="true">🤖</div>
+          <div class="ai-alert-body">
+            <strong>AI Insight:</strong> Your spending on dining & entertainment has increased 34% vs last month. Reallocating ₹18,000/month to your SIP could help you reach your home goal 8 months earlier.
+          </div>
+          <button class="btn-ghost" onclick="showTab('advisor')" aria-label="View AI recommendation">View →</button>
+        </div>
+
+        <!-- Two column layout -->
+        <div class="dash-grid">
+
+          <!-- Allocation Chart -->
+          <div class="card" role="region" aria-label="Asset allocation">
+            <h2 class="card-title">Asset Allocation</h2>
+            <div class="donut-wrap" aria-label="Asset allocation chart">
+              <canvas id="donut-chart" width="200" height="200" aria-label="Donut chart showing asset allocation"></canvas>
+              <div class="donut-center" aria-hidden="true">
+                <span class="donut-pct">34%</span>
+                <span class="donut-lbl">Equity</span>
+              </div>
+            </div>
+            <div class="legend" role="list" aria-label="Asset allocation legend">
+              <div class="legend-item" role="listitem"><span class="dot" style="background:#1a56db" aria-hidden="true"></span><span>Equity MF</span><strong>34%</strong></div>
+              <div class="legend-item" role="listitem"><span class="dot" style="background:#0e9f6e" aria-hidden="true"></span><span>Fixed Deposit</span><strong>28%</strong></div>
+              <div class="legend-item" role="listitem"><span class="dot" style="background:#ff8800" aria-hidden="true"></span><span>Gold / SGBs</span><strong>18%</strong></div>
+              <div class="legend-item" role="listitem"><span class="dot" style="background:#9061f9" aria-hidden="true"></span><span>PPF / Debt</span><strong>12%</strong></div>
+              <div class="legend-item" role="listitem"><span class="dot" style="background:#e3a008" aria-hidden="true"></span><span>Cash / Liquid</span><strong>8%</strong></div>
+            </div>
+          </div>
+
+          <!-- Goals -->
+          <div class="card" role="region" aria-label="Financial goals">
+            <h2 class="card-title">Your Goals</h2>
+            <div class="goals-list">
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span class="goal-icon" aria-hidden="true">🏠</span>
+                  <div>
+                    <span class="goal-name">Home Purchase</span>
+                    <span class="goal-target">Target: ₹60L by 2028</span>
+                  </div>
+                  <span class="goal-pct" aria-label="41 percent complete">41%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="Home purchase goal 41 percent">
+                  <div class="progress-fill" style="width:41%; background:#1a56db"></div>
+                </div>
+              </div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span class="goal-icon" aria-hidden="true">🎓</span>
+                  <div>
+                    <span class="goal-name">Child Education</span>
+                    <span class="goal-target">Target: ₹25L by 2031</span>
+                  </div>
+                  <span class="goal-pct" aria-label="28 percent complete">28%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100" aria-label="Child education goal 28 percent">
+                  <div class="progress-fill" style="width:28%; background:#0e9f6e"></div>
+                </div>
+              </div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span class="goal-icon" aria-hidden="true">🌴</span>
+                  <div>
+                    <span class="goal-name">Retirement Corpus</span>
+                    <span class="goal-target">Target: ₹2Cr by 2045</span>
+                  </div>
+                  <span class="goal-pct" aria-label="12 percent complete">12%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100" aria-label="Retirement goal 12 percent">
+                  <div class="progress-fill" style="width:12%; background:#9061f9"></div>
+                </div>
+              </div>
+
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span class="goal-icon" aria-hidden="true">✈️</span>
+                  <div>
+                    <span class="goal-name">Europe Vacation</span>
+                    <span class="goal-target">Target: ₹3.5L by Dec 2026</span>
+                  </div>
+                  <span class="goal-pct" aria-label="67 percent complete">67%</span>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Europe vacation goal 67 percent">
+                  <div class="progress-fill" style="width:67%; background:#ff8800"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Spending Behaviour -->
+        <div class="card" role="region" aria-label="Spending behaviour analysis">
+          <h2 class="card-title">Spending Behaviour <span class="ai-tag">AI-Analysed</span></h2>
+          <div class="spend-grid">
+            <div class="spend-bar-section" aria-label="Monthly spending by category">
+              <canvas id="spend-chart" width="500" height="180" aria-label="Bar chart of spending categories"></canvas>
+            </div>
+            <div class="spend-insights">
+              <h3 class="insight-sub">Behaviour Patterns Detected</h3>
+              <ul class="pattern-list" aria-label="AI detected spending patterns">
+                <li class="pattern-item warn"><span aria-hidden="true">⚠️</span> Lifestyle inflation: spend up 22% vs income growth of 8%</li>
+                <li class="pattern-item good"><span aria-hidden="true">✅</span> Consistent SIP investor — 18 months uninterrupted</li>
+                <li class="pattern-item warn"><span aria-hidden="true">⚠️</span> Weekend dining spend 3x weekday average</li>
+                <li class="pattern-item good"><span aria-hidden="true">✅</span> Tax-saving investments maxed for FY 2025-26</li>
+                <li class="pattern-item info"><span aria-hidden="true">💡</span> Insurance coverage gap: life cover only 4x annual income</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== AI ADVISOR TAB ===== -->
+    <section id="tab-advisor" class="tab-section" hidden aria-labelledby="advisor-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="advisor-heading">Your AI Wealth Advisor</h1>
+          <p class="section-sub">Ask anything about your finances. Your advisor knows your full financial profile.</p>
+        </div>
+
+        <!-- Avatar -->
+        <div class="avatar-section" aria-label="AI advisor avatar">
+          <div class="avatar-ring" aria-hidden="true">
+            <div class="avatar-face">◈</div>
+            <div class="avatar-pulse" aria-hidden="true"></div>
+          </div>
+          <div class="avatar-intro">
+            <p class="avatar-name">ARIA</p>
+            <p class="avatar-tagline">AI Relationship & Investment Advisor · IDBI Bank</p>
+            <p class="avatar-status" id="avatar-status" aria-live="polite">Ready to help you grow your wealth</p>
+          </div>
+        </div>
+
+        <!-- Quick prompts -->
+        <div class="quick-prompts" role="region" aria-label="Quick question suggestions">
+          <p class="quick-label">Quick questions:</p>
+          <div class="prompt-chips">
+            <button class="chip" onclick="askQuestion(this.textContent)" aria-label="Ask about SIP recommendation">How much SIP should I do monthly?</button>
+            <button class="chip" onclick="askQuestion(this.textContent)" aria-label="Ask about home loan">Am I ready for a home loan?</button>
+            <button class="chip" onclick="askQuestion(this.textContent)" aria-label="Ask about tax saving">How can I save more tax?</button>
+            <button class="chip" onclick="askQuestion(this.textContent)" aria-label="Ask about portfolio risk">Is my portfolio too risky?</button>
+            <button class="chip" onclick="askQuestion(this.textContent)" aria-label="Ask about emergency fund">Do I have enough emergency fund?</button>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat-wrap" role="region" aria-label="Chat with AI advisor">
+          <div class="chat-box" id="chat-box" role="log" aria-live="polite" aria-label="Conversation with ARIA">
+            <div class="msg ai-msg">
+              <div class="msg-avatar" aria-hidden="true">◈</div>
+              <div class="msg-bubble">
+                <p>Namaste, Rahul! I'm ARIA, your personal AI wealth advisor from IDBI Bank.</p>
+                <p>I've analysed your spending patterns, investment history, and financial goals. Your portfolio has grown <strong>12.4% this year</strong> — well done!</p>
+                <p>I've also noticed an opportunity: redirecting ₹18,000/month from discretionary spending could accelerate your home purchase goal by <strong>8 months</strong>. Want me to model that?</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-input-wrap" id="chat-form" onsubmit="handleChat(event)" novalidate>
+            <label for="chat-input" class="sr-only">Ask your wealth advisor</label>
+            <input
+              type="text"
+              id="chat-input"
+              class="chat-input"
+              placeholder="Ask ARIA about your finances…"
+              maxlength="300"
+              autocomplete="off"
+              aria-label="Type your question for ARIA"
+              aria-describedby="chat-hint"
+            />
+            <button type="submit" class="chat-send" aria-label="Send message">
+              <span aria-hidden="true">↑</span>
+            </button>
+          </form>
+          <p id="chat-hint" class="form-hint" style="padding:4px 16px 12px">Powered by AI · Responses are personalised to your financial profile</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO TAB ===== -->
+    <section id="tab-portfolio" class="tab-section" hidden aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="portfolio-heading">Your Portfolio</h1>
+          <p class="section-sub">Complete view of your investments, returns, and AI-recommended rebalancing.</p>
+        </div>
+
+        <!-- Portfolio table -->
+        <div class="card" role="region" aria-label="Investment holdings">
+          <div class="card-header-row">
+            <h2 class="card-title">Holdings</h2>
+            <span class="ai-tag">AI Rebalancing Active</span>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Investment holdings table">
+              <thead>
+                <tr>
+                  <th scope="col">Investment</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Invested</th>
+                  <th scope="col">Current</th>
+                  <th scope="col">Returns</th>
+                  <th scope="col">AI Signal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mirae Asset Large Cap</strong></td>
+                  <td><span class="type-badge equity">Equity MF</span></td>
+                  <td>₹3,20,000</td>
+                  <td>₹4,18,400</td>
+                  <td class="positive">+30.8%</td>
+                  <td><span class="signal hold">HOLD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Axis Bluechip Fund</strong></td>
+                  <td><span class="type-badge equity">Equity MF</span></td>
+                  <td>₹2,40,000</td>
+                  <td>₹2,98,800</td>
+                  <td class="positive">+24.5%</td>
+                  <td><span class="signal hold">HOLD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>IDBI FD – 3 Year</strong></td>
+                  <td><span class="type-badge fd">Fixed Deposit</span></td>
+                  <td>₹5,00,000</td>
+                  <td>₹5,57,500</td>
+                  <td class="positive">+11.5%</td>
+                  <td><span class="signal renew">RENEW</span></td>
+                </tr>
+                <tr>
+                  <td><strong>SGB – 2023 Series II</strong></td>
+                  <td><span class="type-badge gold">Gold Bond</span></td>
+                  <td>₹2,80,000</td>
+                  <td>₹3,64,000</td>
+                  <td class="positive">+30.0%</td>
+                  <td><span class="signal hold">HOLD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>PPF Account</strong></td>
+                  <td><span class="type-badge debt">PPF</span></td>
+                  <td>₹2,00,000</td>
+                  <td>₹2,18,000</td>
+                  <td class="positive">+9.0%</td>
+                  <td><span class="signal add">ADD MORE</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Parag Parikh Flexi Cap</strong></td>
+                  <td><span class="type-badge equity">Equity MF</span></td>
+                  <td>₹2,02,000</td>
+                  <td>₹2,72,700</td>
+                  <td class="positive">+35.0%</td>
+                  <td><span class="signal hold">HOLD</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Liquid Fund – IDBI</strong></td>
+                  <td><span class="type-badge liquid">Liquid</span></td>
+                  <td>₹1,00,000</td>
+                  <td>₹1,02,050</td>
+                  <td class="neutral">+2.1%</td>
+                  <td><span class="signal move">MOVE TO FD</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AI Rebalance Recommendation -->
+        <div class="card rebalance-card" role="region" aria-label="AI rebalancing recommendation">
+          <h2 class="card-title">🤖 AI Rebalancing Recommendation</h2>
+          <p class="rebalance-intro">Based on your risk profile (Moderate), goals, and current market conditions, ARIA recommends:</p>
+          <div class="rebalance-grid">
+            <div class="rebalance-item sell">
+              <span class="reb-icon" aria-hidden="true">↓</span>
+              <div>
+                <strong>Reduce Liquid Fund</strong>
+                <p>Move ₹80,000 to IDBI 1-year FD at 7.1% — better returns, same safety</p>
+              </div>
+            </div>
+            <div class="rebalance-item buy">
+              <span class="reb-icon" aria-hidden="true">↑</span>
+              <div>
+                <strong>Increase PPF Contribution</strong>
+                <p>Add ₹50,000 this year — you have unused 80C limit of ₹72,000</p>
+              </div>
+            </div>
+            <div class="rebalance-item buy">
+              <span class="reb-icon" aria-hidden="true">↑</span>
+              <div>
+                <strong>Start ELSS SIP</strong>
+                <p>₹6,000/month ELSS saves ₹18,720 tax annually (30% bracket)</p>
+              </div>
+            </div>
+            <div class="rebalance-item neutral-reb">
+              <span class="reb-icon" aria-hidden="true">→</span>
+              <div>
+                <strong>Review Term Insurance</strong>
+                <p>Increase life cover from ₹50L to ₹1.2Cr to adequately protect your family</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== INSIGHTS TAB ===== -->
+    <section id="tab-insights" class="tab-section" hidden aria-labelledby="insights-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="insights-heading">AI-Powered Insights</h1>
+          <p class="section-sub">Deep analysis of your investment behaviour, spending patterns, and personalised guidance.</p>
+        </div>
+
+        <!-- Risk profile -->
+        <div class="card" role="region" aria-label="Risk profile analysis">
+          <h2 class="card-title">Your Risk Profile <span class="ai-tag">AI-Assessed</span></h2>
+          <div class="risk-wrap">
+            <div class="risk-meter" aria-label="Risk level: Moderate">
+              <div class="risk-track">
+                <div class="risk-fill" style="width:52%"></div>
+                <div class="risk-thumb" style="left:52%" aria-hidden="true"></div>
+              </div>
+              <div class="risk-labels" aria-hidden="true">
+                <span>Conservative</span>
+                <span>Moderate</span>
+                <span>Aggressive</span>
+              </div>
+            </div>
+            <div class="risk-desc">
+              <strong>Moderate Investor</strong>
+              <p>You balance growth and stability. You can accept short-term market volatility for long-term gains. Recommended equity allocation: 50–65%.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insight cards -->
+        <div class="insights-grid-3">
+
+          <div class="insight-card" role="article" aria-label="Tax optimization insight">
+            <div class="insight-icon" aria-hidden="true">💰</div>
+            <h3>Tax Optimisation</h3>
+            <p>You can save an additional <strong>₹18,720/year</strong> in taxes by fully utilising your 80C limit through ELSS investments.</p>
+            <div class="insight-action">Potential saving: ₹18,720/yr</div>
+          </div>
+
+          <div class="insight-card" role="article" aria-label="Emergency fund insight">
+            <div class="insight-icon" aria-hidden="true">🛡️</div>
+            <h3>Emergency Fund</h3>
+            <p>Your liquid assets cover <strong>2.8 months</strong> of expenses. Target is 6 months. Consider adding ₹1.8L to your liquid fund.</p>
+            <div class="insight-action warn-action">Gap: ₹1,87,200</div>
+          </div>
+
+          <div class="insight-card" role="article" aria-label="SIP optimization insight">
+            <div class="insight-icon" aria-hidden="true">📊</div>
+            <h3>SIP Optimisation</h3>
+            <p>Increasing your SIP by ₹5,000/month can grow your corpus by <strong>₹28.4L extra</strong> over 10 years at 12% CAGR.</p>
+            <div class="insight-action">Extra corpus: ₹28.4L</div>
+          </div>
+
+          <div class="insight-card" role="article" aria-label="Spending pattern insight">
+            <div class="insight-icon" aria-hidden="true">🍽️</div>
+            <h3>Spending Alert</h3>
+            <p>Dining & entertainment spending has risen <strong>34% in 3 months</strong>. Setting a ₹15,000/month cap could save ₹54,000/year.</p>
+            <div class="insight-action warn-action">Overspend: ₹54K/yr</div>
+          </div>
+
+          <div class="insight-card" role="article" aria-label="Gold allocation insight">
+            <div class="insight-icon" aria-hidden="true">🥇</div>
+            <h3>Gold Allocation</h3>
+            <p>At 18%, your gold allocation is above the recommended 10–15%. Consider trimming if gold hits ₹85,000/10g.</p>
+            <div class="insight-action neutral-action">Review at target</div>
+          </div>
+
+          <div class="insight-card" role="article" aria-label="Home loan readiness insight">
+            <div class="insight-icon" aria-hidden="true">🏠</div>
+            <h3>Home Loan Readiness</h3>
+            <p>Your FOIR is 42% — within the 50% limit. You're eligible for a home loan up to <strong>₹45L</strong> based on your income and existing EMIs.</p>
+            <div class="insight-action">Eligible: up to ₹45L</div>
+          </div>
+
+        </div>
+
+        <!-- Wealth projection -->
+        <div class="card" role="region" aria-label="Wealth projection chart">
+          <h2 class="card-title">Wealth Projection <span class="ai-tag">10-Year Forecast</span></h2>
+          <p class="projection-sub">Based on current SIP of ₹25,000/month at 12% CAGR, assuming 8% salary growth.</p>
+          <div class="chart-wrap">
+            <canvas id="projection-chart" width="600" height="200" aria-label="Wealth projection line chart from 2025 to 2035"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>WealthAI is a digital wealth advisory platform by IDBI Bank. Investment advice is AI-generated and for informational purposes only.</p>
+      <p>Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.</p>
+      <p class="footer-note">Built with Google Gemini AI · IDBI Bank Innovation Challenge 2026 · SEBI Reg. No. INA000000001</p>
+    </div>
+  </footer>
+
+  <script src="/js/charts.js"></script>
+  <script src="/js/advisor.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

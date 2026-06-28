@@ -1,0 +1,10 @@
+{
+  "name": "wealthai-idbi",
+  "version": "1.0.0",
+  "description": "AI-powered Digital Wealth Management Avatar for IDBI Bank — IDBI Innovation Challenge 2026",
+  "type": "module",
+  "scripts": {
+    "test": "node tests.js"
+  },
+  "engines": { "node": ">=18.0.0" }
+}
